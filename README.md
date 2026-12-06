@@ -52,6 +52,22 @@ flowchart LR
 
 The fix was to match only an activity component (`cmp=...`) instead of any mention of the package, and to point the hard-coded launcher fallbacks at CleanYourTV. More in [remote shortcuts](docs/remote-shortcuts.md).
 
+## What I did, and what I didn't
+
+**What I did**
+- Set this up and tested it on my own JHSD200.
+- Worked out why the JioTV+ shortcut bounced back to Home (the broad log match) and narrowed it to `cmp=`.
+- Redirected the hard-coded Monet launcher fallbacks in the SmartRemote APK to CleanYourTV.
+- Built and tested a small boot helper, and protected its receiver with the `DUMP` permission so ordinary apps can't trigger it.
+- Wrote down what broke along the way.
+
+**What I didn't do**
+- I didn't make CleanYourTV, SmartRemote or stb-enhance, and I'm not affiliated with them.
+- I didn't find the Jio unlock. I adapted and tested work from [sideload-jiostb](https://github.com/ilikechocopies/sideload-jiostb).
+- I haven't fixed the accessibility wipe.
+
+Upstream projects and licenses are in [CREDITS.md](CREDITS.md).
+
 ## What I haven't checked
 
 | Area | Status |
