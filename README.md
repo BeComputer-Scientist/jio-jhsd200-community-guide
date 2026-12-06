@@ -31,7 +31,7 @@ Read the [walkthrough](docs/walkthrough.md). Before changing anything on your ow
 - A modified SmartRemoteService v2.69 and a small boot helper ran on the device.
 - Hard-coded Monet launcher fallbacks were redirected to CleanYourTV.
 - The shortcut bug was fixed: the tested shortcut now opens its app instantly.
-- The boot helper starts SmartRemote after a reboot, and an ordinary app can't trigger it.
+- The renamed boot helper requested SmartRemote to start after a reboot on this box. A test app without the required permission was denied access to its receiver.
 
 <img src="assets/home-screen.webp" alt="CleanYourTV home screen on the JHSD200 with a row of streaming apps" width="720" />
 

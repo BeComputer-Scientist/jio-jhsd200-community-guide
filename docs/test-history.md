@@ -16,6 +16,7 @@ What I tried, roughly in order. These results come from one device and don't pro
 | **Modified mapper** | I removed the receiver declaration. The service still clears accessibility settings. I redirected the Monet launcher fallbacks to CleanYourTV. |
 | **Helper** | Fixed package activation and Android 11 package-visibility problems. An earlier version started the mapper after reboot. |
 | **Protected helper** | The DUMP-protected helper started SmartRemote after a reboot. An ordinary test app was denied access to the receiver, then removed. Accessibility still cleared. |
+| **Renamed helper** | On the same box, a fresh debug build was activated and tested after a reboot with the old helper disabled. It requested SmartRemote to start, and the service was running. A temporary ordinary app without DUMP was denied access to the renamed receiver and removed. |
 | **App shortcut** | A log substring caused unwanted Home launches. After I narrowed the match, the tested shortcut opened instantly. I haven't retested the final patch after a reboot. |
 | **JMSB200A fixes** | Different model, firmware and root workflow. I didn't apply the firmware-specific binaries or module. |
 

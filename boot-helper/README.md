@@ -6,14 +6,14 @@ It does not fix SmartRemote's accessibility-clearing behavior. The previously te
 
 To build for development, install JDK 17, Android SDK platform 34, and a compatible Gradle 8.9 distribution; run `gradle assembleDebug` from this directory. Dependencies must be obtainable from the configured repositories. The original machine-specific offline build disabled release lint, so no release-lint pass is claimed here.
 
-Android can keep a newly installed, never-launched package stopped. On one JHSD200 running Android 11, a separately named test build of this receiver was installed fresh and activated once using an explicit ADB shell broadcast with no action. The equivalent command for this renamed package is below; it has not yet been tested:
+Android can keep a newly installed, never-launched package stopped. On the tested JHSD200, the renamed helper was installed and activated once with this explicit ADB shell broadcast:
 
 ```sh
 adb shell am broadcast -n io.github.becomputerscientist.jhsboothelper/.BootReceiver
 ```
 
-The earlier test package changed from `stopped=true, notLaunched=true` to `stopped=false, notLaunched=false`. The broadcast had no action, so the receiver returned without starting SmartRemote. The separately named test package was removed afterward. The command above targets the renamed package, not the one used in that test.
+After activation, Android reported `stopped=false, notLaunched=false`. The broadcast had no action, so the receiver returned without starting SmartRemote.
 
-On the same JHSD200 running Android 11 / 11.4.5, the earlier DUMP-protected helper was installed, activated, and tested through a reboot. Its log reported a service-start request and Android listed SmartRemote's `RemoteKeyService` running afterward. An ordinary test app without DUMP then sent an explicit broadcast; Android logged permission denial. The temporary test app was removed. These are single-device results for the earlier package, not proof for the renamed package or all firmware. Rollback and accessibility preservation remain unresolved: SmartRemote still cleared the accessibility-service list.
+On one JHSD200 running Android 11 / 11.4.5, the renamed debug build was tested through a reboot with the earlier helper disabled. Its log reported a SmartRemote service-start request, and Android listed `RemoteKeyService` running afterward. A temporary ordinary app without DUMP sent an explicit broadcast to the renamed receiver; Android logged a permission denial. The test app was removed. These are single-device results, not proof for other devices or firmware. Rollback and accessibility preservation remain unresolved: SmartRemote can clear the accessibility-service list.
 
-This renamed package is a different Android application identity from the version previously installed on the tested TV. It will not update or replace that existing installation, and migration, activation, reboot behavior and removal of the older helper require a separate test.
+The renamed package is a different Android application identity from the earlier version: installing it does not replace the old helper. For this test the old helper was disabled, not removed; migration and removal of the older helper remain untested.
