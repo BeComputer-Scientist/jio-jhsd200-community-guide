@@ -28,6 +28,19 @@ SmartRemote also debounces for one second, which explains why quick repeat press
 
 I narrowed the match to the activity-component form that starts with `cmp=`, and replaced SmartRemote's hard-coded Monet launcher targets with CleanYourTV. After installing it, the shortcut opened instantly.
 
+### The one-line change
+
+In the decompiled (smali) code, the check that decides "a launcher just started" runs `String.contains` on each log line. The only change to that check was the string it looks for:
+
+```diff
+- const-string v0, "com.iwedia.ui.rjio.launcher.reliance"
++ const-string v0, "cmp=com.iwedia.ui.rjio.launcher.reliance/"
+```
+
+The old string matches any log line that mentions the stock launcher package, including the `GlobalKeyManager` line a shortcut press produces. The new string is more specific: it only matches a line that names the launcher as an activity component (`cmp=<package>/`). In my testing that stopped the false Home launches. I haven't checked that every line it matches is a real launcher start.
+
+This single constant is shown only to explain the fix. The modified APK and the rest of the code aren't included here.
+
 ## What I didn't check
 
 - The final patch after a reboot

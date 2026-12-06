@@ -55,8 +55,10 @@ The fix was to match only an activity component (`cmp=...`) instead of any menti
 ## What I did, and what I didn't
 
 **What I did**
-- Set this up and tested it on my own JHSD200.
-- Worked out why the JioTV+ shortcut bounced back to Home (the broad log match) and narrowed it to `cmp=`.
+
+I worked through all of this with assistance, and tested it on my own JHSD200.
+
+- Tracked down why the JioTV+ shortcut bounced back to Home (a broad log match) and narrowed it to `cmp=`. The one-line change is in [remote shortcuts](docs/remote-shortcuts.md#the-one-line-change).
 - Redirected the hard-coded Monet launcher fallbacks in the SmartRemote APK to CleanYourTV.
 - Built and tested a small boot helper, and protected its receiver with the `DUMP` permission so ordinary apps can't trigger it.
 - Wrote down what broke along the way.
