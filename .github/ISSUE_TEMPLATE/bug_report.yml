@@ -1,0 +1,30 @@
+name: Bug report
+description: Report an issue using sanitized details
+body:
+  - type: input
+    id: model
+    attributes:
+      label: STB model and firmware
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, expected result and actual result
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Remote, accessibility, networking and reboot impact
+  - type: checkboxes
+    id: redaction
+    attributes:
+      label: Privacy checklist
+      options:
+        - label: I removed IP addresses, device identifiers, customer IDs and account details.
+          required: true
+        - label: I removed passwords, codes, tokens, private keys and certificates.
+          required: true
+        - label: I reviewed screenshots and excerpts; no raw logs, captures or personal files are attached.
+          required: true
